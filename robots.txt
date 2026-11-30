@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jaumejusta-hue.github.io/capitalclaro/sitemap.xml
+Sitemap: https://capitalclaro.github.io/capitalclaro/sitemap.xml
