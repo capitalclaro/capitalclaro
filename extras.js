@@ -351,6 +351,139 @@
     doc.documentElement.classList.remove('ccx-ai-open'); A.fab.focus();
   }
 
-  function init() { addSearchButton(); buildAssistant(); }
+
+  /* ---------- calculadoras: descargar PDF, enviar por WhatsApp y enlace con los datos ---------- */
+  function clean(t) { return String(t).replace(/ /g, ' ').replace(/[ \t]+/g, ' ').trim(); }
+  function readTool(t) {
+    var title = clean((t.querySelector('h2') || {}).textContent || 'Calculadora');
+    var inputs = [].slice.call(t.querySelectorAll('input,select')).map(function (i) {
+      var lab = i.closest('label'), name = '';
+      if (lab) [].forEach.call(lab.childNodes, function (n) { if (n.nodeType === 3) name += n.data; });
+      var val = i.tagName === 'SELECT' ? clean(i.selectedOptions[0].textContent)
+        : (i.value !== '' && !isNaN(Number(i.value)) ? Number(i.value).toLocaleString('es-ES', { maximumFractionDigits: 4 }) : i.value);
+      return { id: i.id, k: clean(name), v: val, raw: i.value };
+    });
+    var res = [], r = t.querySelector('.res');
+    if (r) [].forEach.call(r.children, function (c) {
+      if (c.classList.contains('ccx-act')) return;
+      clean(c.innerText).split(/\n+/).forEach(function (l) { l = clean(l); if (l) res.push({ t: l, strong: c.tagName === 'B' }); });
+    });
+    return { id: t.id, title: title, inputs: inputs, results: res };
+  }
+  function pageBase() { return location.origin + location.pathname; }
+  function shareURL(d) {
+    var q = d.inputs.filter(function (i) { return i.id && i.raw !== ''; }).map(function (i) { return encodeURIComponent(i.id) + '=' + encodeURIComponent(i.raw); }).join('&');
+    return pageBase() + (q ? '?' + q : '') + '#' + d.id;
+  }
+  function waText(d) {
+    var lines = ['*' + d.title + '* · CapitalClaro'];
+    d.results.slice(0, 4).forEach(function (r) { lines.push(r.t); });
+    lines.push('', 'Haz tu propio cálculo con estos datos: ' + shareURL(d));
+    return lines.join('\n');
+  }
+
+  /* PDF mínimo (A4, Helvetica) generado en el navegador, sin librerías */
+  var WA_MAP = { 0x20AC: 0x80, 0x2014: 0x97, 0x2013: 0x96, 0x2019: 0x92, 0x2018: 0x91, 0x201C: 0x93, 0x201D: 0x94, 0x2026: 0x85, 0x2022: 0x95 };
+  function hex(str) {
+    str = str.replace(/ /g, ' ').replace(/≈/g, '~').replace(/→/g, '->').replace(/≥/g, '>=').replace(/≤/g, '<=');
+    var o = '';
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i), b;
+      if (WA_MAP[c]) b = WA_MAP[c]; else if (c >= 32 && c < 127) b = c; else if (c >= 160 && c <= 255) b = c; else b = 63;
+      o += (b < 16 ? '0' : '') + b.toString(16);
+    }
+    return '<' + o + '>';
+  }
+  var mctx = null;
+  function tw(text, size, bold) {
+    try {
+      mctx = mctx || doc.createElement('canvas').getContext('2d');
+      mctx.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif';
+      return mctx.measureText(text).width * size / 100 * 1.04;
+    } catch (e) { return text.length * size * 0.56; }
+  }
+  function wrap(text, size, bold, max) {
+    var out = [], cur = '';
+    text.split(' ').forEach(function (w) {
+      var t = cur ? cur + ' ' + w : w;
+      if (cur && tw(t, size, bold) > max) { out.push(cur); cur = w; } else cur = t;
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function buildPDF(d) {
+    var NAVY = '0.071 0.161 0.290', GOLD = '0.788 0.588 0.196', GREY = '0.33 0.35 0.39', INK = '0.07 0.1 0.16';
+    var c = [], y = 0, M = 50, W = 595 - 100;
+    function rect(col, x, yy, w, h) { c.push(col + ' rg ' + x + ' ' + yy + ' ' + w + ' ' + h + ' re f'); }
+    function text(x, yy, size, bold, col, str) { c.push('BT /' + (bold ? 'F2' : 'F1') + ' ' + size + ' Tf ' + col + ' rg ' + x + ' ' + yy + ' Td ' + hex(str) + ' Tj ET'); }
+    function para(str, size, bold, col, lead, indent) {
+      wrap(str, size, bold, W - (indent || 0)).forEach(function (l) { text(M + (indent || 0), y, size, bold, col, l); y -= lead; });
+    }
+    rect(NAVY, 0, 742, 595, 100); rect(GOLD, 0, 738, 595, 4, 0);
+    text(M, 794, 26, true, '1 1 1', 'CapitalClaro');
+    text(M, 768, 13, false, '0.93 0.9 0.84', 'Calculadora: ' + d.title);
+    y = 705;
+    text(M, y, 10, false, GREY, 'Calculado el ' + new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })); y -= 34;
+    text(M, y, 13, true, NAVY, 'Datos que has introducido'); y -= 22;
+    d.inputs.forEach(function (i) { para(i.k + ': ' + i.v, 11.5, false, INK, 18); });
+    y -= 16; rect(GOLD, M, y + 8, 60, 2); y -= 16;
+    text(M, y, 13, true, NAVY, 'Resultado'); y -= 26;
+    d.results.forEach(function (r) { if (r.strong) para(r.t, 17, true, NAVY, 25); else para(r.t, 11.5, false, INK, 18); });
+    y -= 24;
+    para('Este resultado es una estimación con fines educativos. No incluye comisiones, impuestos, seguros ni tu situación personal, y no es asesoramiento financiero ni una recomendación para contratar productos.', 9.5, false, GREY, 14);
+    rect(GOLD, M, 74, W, 1.2);
+    text(M, 54, 10, true, NAVY, 'CapitalClaro · Aprende. Planifica. Decide mejor.');
+    text(M, 40, 9.5, false, GREY, (pageBase() + '#' + d.id).replace(/^https?:\/\//, ''));
+    var stream = c.join('\n');
+    var objs = [null,
+      '<< /Type /Catalog /Pages 2 0 R >>',
+      '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
+      '<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream'];
+    var out = '%PDF-1.4\n', offs = [];
+    for (var n = 1; n < objs.length; n++) { offs[n] = out.length; out += n + ' 0 obj\n' + objs[n] + '\nendobj\n'; }
+    var xr = out.length;
+    out += 'xref\n0 ' + objs.length + '\n0000000000 65535 f \n';
+    for (var k = 1; k < objs.length; k++) out += ('0000000000' + offs[k]).slice(-10) + ' 00000 n \n';
+    out += 'trailer\n<< /Size ' + objs.length + ' /Root 1 0 R >>\nstartxref\n' + xr + '\n%%EOF';
+    var u8 = new Uint8Array(out.length);
+    for (var m = 0; m < out.length; m++) u8[m] = out.charCodeAt(m) & 255;
+    return new Blob([u8], { type: 'application/pdf' });
+  }
+  function downloadPDF(t) {
+    var d = readTool(t), blob = buildPDF(d), url = URL.createObjectURL(blob);
+    var a = h('a', { href: url, download: 'capitalclaro-' + d.id + '.pdf' });
+    doc.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 20000);
+  }
+  function prefillFromURL() {
+    var q = new URLSearchParams(location.search), did = false;
+    q.forEach(function (val, id) {
+      var el = doc.getElementById(id); if (!el || !el.closest('.tool')) return;
+      if (el.tagName === 'SELECT') { if (![].some.call(el.options, function (o) { return o.value === val; })) return; }
+      else if (!/^-?\d{1,12}(\.\d{1,6})?$/.test(val)) return;
+      el.value = val; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); did = true;
+    });
+    if (did && location.hash) { var tg = doc.getElementById(location.hash.slice(1)); if (tg) tg.scrollIntoView(); }
+  }
+  function initCalcs() {
+    var tools = doc.querySelectorAll('.tool[id]'); if (!tools.length) return;
+    [].forEach.call(tools, function (t) {
+      var r = t.querySelector('.res'); if (!r) return;
+      var pdf = h('button', { type: 'button', class: 'ccx-b ccx-pdf' }, [h('span', { text: 'Descargar PDF' })]);
+      var wa = h('a', { class: 'ccx-b ccx-wa', href: '#', target: '_blank', rel: 'noopener noreferrer' }, [h('span', { text: 'Enviar por WhatsApp' })]);
+      var ok = h('span', { class: 'ccx-ok', role: 'status', 'aria-live': 'polite' });
+      var row = h('div', { class: 'ccx-act' }, [pdf, wa, ok]);
+      r.appendChild(row);
+      function say(m) { ok.textContent = m; setTimeout(function () { ok.textContent = ''; }, 2600); }
+      pdf.addEventListener('click', function () { try { downloadPDF(t); say('PDF listo'); } catch (e) { say('No se pudo crear el PDF'); } });
+      wa.addEventListener('click', function () { wa.href = 'https://wa.me/?text=' + encodeURIComponent(waText(readTool(t))); });
+    });
+    prefillFromURL();
+  }
+
+  function init() { addSearchButton(); buildAssistant(); initCalcs(); }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })();

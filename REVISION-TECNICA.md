@@ -51,3 +51,10 @@ Las cuatro guías nuevas sugeridas están descritas en `PROPUESTAS-GUIAS-PENDIEN
 - Calculadoras: de 5 a 8 (préstamo con cuota fija, fondo de emergencia y punto de equilibrio). Comprobada la cuota de ejemplo (10.000 € al 7 % a 5 años: 198,01 €).
 - Pruebas realizadas con Chromium automatizado (escritorio y móvil de 390 px): sin errores de JavaScript propios, sin desbordamiento horizontal, buscador y asistente operativos, 0 enlaces o anclas internas rotas y JSON-LD válido en todas las páginas.
 - Límites: no se ha medido Lighthouse. El `FAQPage` ya no suele generar resultados enriquecidos en Google para webs que no sean oficiales o de salud, por lo que no se ha ampliado. Sigue pendiente completar la identificación del titular (apellidos, NIF y contacto) en el aviso legal si se añade publicidad.
+
+## Calculadoras: PDF y WhatsApp (2 de diciembre de 2026)
+
+- Las 8 calculadoras tienen "Descargar PDF" (generado en el navegador, A4, una página) y "Enviar por WhatsApp" (`wa.me` con el resultado y un enlace que rellena los datos).
+- Probado con Chromium: los 8 PDF abren correctamente (`pdfinfo`/`pdftotext`), conservan € y acentos, el enlace de WhatsApp es correcto y los valores no numéricos del enlace se ignoran. Sin errores de JavaScript ni desbordamiento en móvil de 390 px.
+- Privacidad: no se envía nada a servidores propios. Los números viajan en el enlace solo si el usuario pulsa el botón de WhatsApp. Ya se explica en `como-trabajamos.html`.
+- Pendiente: no se ha probado la descarga del PDF en Safari de iPhone, donde los navegadores a veces abren el PDF en otra pestaña en lugar de descargarlo.

@@ -56,3 +56,13 @@ CAMBIOS EN PÁGINAS EXISTENTES
 - herramientas.html y app.js: tres calculadoras nuevas (préstamo, fondo de emergencia y
   punto de equilibrio).
 - Las páginas legales conservan su texto; solo cambian el menú, el pie y los scripts.
+
+CALCULADORAS: PDF Y WHATSAPP (2 de diciembre de 2026)
+Cada calculadora de herramientas.html tiene dos botones, añadidos por extras.js:
+- "Descargar PDF": crea un PDF A4 en el navegador (sin librerías ni servidores) con los datos
+  introducidos, el resultado, la fecha y el aviso de que es una estimación.
+- "Enviar por WhatsApp": abre WhatsApp (app o web) con el resultado y un enlace del tipo
+  herramientas.html?l_c=10000&l_r=7&l_y=5#prestamo. Al abrir ese enlace, la calculadora se
+  rellena sola con esos números (solo se aceptan valores numéricos válidos).
+Si añades una calculadora nueva, basta con usar la misma estructura (div.tool con id,
+labels con input y div.res); los botones aparecen solos.
