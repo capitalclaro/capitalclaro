@@ -12,16 +12,18 @@
     renderer = new T.WebGLRenderer({
       canvas: canvas,
       alpha: true,
-      antialias: true,
-      powerPreference: 'high-performance'
+      antialias: !window.ccHeroStatic,
+      powerPreference: window.ccHeroStatic ? 'default' : 'high-performance'
     });
   } catch (error) {
     canvas.style.display = 'none';
     return;
   }
 
+  window.ccHero3D = true; // avisa a hero-lite.js de que el 3D toma el control
+  var maxRatio = window.ccHeroStatic ? 1.25 : 1.75; // menos píxeles en móvil
   renderer.outputEncoding = T.sRGBEncoding;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxRatio));
   renderer.setClearColor(0x000000, 0);
 
   var reducedMotion = window.matchMedia(
@@ -285,7 +287,7 @@
     var ratio = width / height;
 
     renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio || 1, 1.75)
+      Math.min(window.devicePixelRatio || 1, maxRatio)
     );
 
     renderer.setSize(width, height, false);
@@ -315,6 +317,9 @@
 
   // ANIMACIONES DE TEXTO
   function updateInterface(progress) {
+    // En móvil la portada es estática: los textos los anima el CSS
+    if (window.ccHeroStatic) return;
+
     if (word) {
       word.style.opacity = 1 - 0.55 * segment(progress, 0.1, 0.75);
 

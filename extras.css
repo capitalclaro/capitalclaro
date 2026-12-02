@@ -115,3 +115,56 @@ body:has(#ck) .ccx-panel{bottom:104px;height:min(580px,calc(100vh - 124px))}
 .ccx-ok{font-size:.82rem;color:#d9e6ff;min-height:1em}
 .ccx-b:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media print{.ccx-act,.ccx-fab,.ccx-panel,.ccx-sb{display:none!important}}
+
+/* ---------- móvil: portada estática y más ligera (hasta 700 px) ---------- */
+@keyframes ccCap{0%{opacity:0;transform:translateY(14px)}7%,27%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-10px)}}
+@media(max-width:700px){
+  /* sin portada "clavada": no hay pantallas de scroll vacías */
+  .pin{height:auto}
+  .hero3d{position:relative;top:auto;height:100vh;height:100svh;min-height:600px}
+  .hero3d .chapn,.hero3d .hero-note{display:none}
+  .hero-word{top:25%}
+  /* las tres frases rotan solas, una detrás de otra */
+  .caps{top:calc(25% + 66px);bottom:auto;height:96px}
+  .cap{left:0;right:0;bottom:auto;top:0;text-align:center;animation:ccCap 10.5s ease-in-out infinite;opacity:0;font-size:clamp(1.55rem,7.2vw,2.1rem)}
+  .cap:nth-child(2){animation-delay:3.5s}
+  .cap:nth-child(3){animation-delay:7s}
+  /* efectos caros fuera: el desenfoque del cristal y las nubes difuminadas */
+  .glass,.chapn{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(9,18,33,.72)}
+  .hero3d .scene .cloud,.hero3d .scene .haze{display:none}
+  .glass{padding:18px 18px 16px}
+  .glass .btn{display:block;text-align:center;padding:13px 18px!important}
+  .glass .glink{display:inline-block;margin-top:12px;padding:6px 0}
+  /* el botón del asistente se esconde al bajar y vuelve al subir */
+  .ccx-fab{transition:transform .22s ease,opacity .22s ease,visibility 0s}
+  .ccx-fab.ccx-fab-hide{transform:translateY(90px);opacity:0;visibility:hidden;transition:transform .22s ease,opacity .22s ease,visibility 0s .22s}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){
+  .cap{animation:none}.cap:first-child{opacity:1}
+}
+
+/* ---------- móvil: zonas táctiles y letra mínima legibles ---------- */
+@media(max-width:700px){
+  header .tg{min-height:40px;padding:9px 14px}
+  .ccx-sb{min-width:42px;justify-content:center}
+  details.faq summary{min-height:44px;align-items:center;padding:6px 0}
+  .mono,.eyebrow,.ticker span{font-size:.78rem}
+}
+
+/* móvil estrecho: cabecera en una sola fila y botones de calculadora a todo el ancho */
+@media(max-width:700px){
+  header .bar{gap:8px}
+  header .tg{padding:8px 11px;font-size:.8rem}
+  .ccx-act .ccx-b{flex:1 1 100%;justify-content:center;white-space:nowrap}
+}
+@media(max-width:400px){
+  header .brand{font-size:1.2rem;gap:7px}
+  header .ccx-sb{min-width:38px;padding:8px}
+}
+/* escritorio: el botón del asistente no tapa el aviso "Baja para explorar" de la portada */
+@media(min-width:701px){.hero-note{right:auto;left:50%;transform:translateX(-50%)}}
+@media(max-width:345px){
+  header .brand{font-size:1.02rem;gap:6px}
+  header .tg{padding:7px 9px;font-size:.74rem}
+  header .ccx-sb{min-width:34px;padding:7px}
+}

@@ -66,3 +66,22 @@ Cada calculadora de herramientas.html tiene dos botones, añadidos por extras.js
   rellena sola con esos números (solo se aceptan valores numéricos válidos).
 Si añades una calculadora nueva, basta con usar la misma estructura (div.tool con id,
 labels con input y div.res); los botones aparecen solos.
+
+PORTADA EN MÓVIL Y CARGA DEL 3D (2 de diciembre de 2026)
+- hero-loader.js (nuevo) sustituye a las dos etiquetas <script> que había en index.html. Carga
+  Three.js DESPUÉS de que la página ya se vea, probando tres servidores (cdnjs, jsDelivr y
+  unpkg) con un tiempo máximo cada uno, y luego arranca hero3d.js. No descarga nada con
+  ahorro de datos, conexión 2G, 2 GB de memoria o sin WebGL.
+- hero-lite.js (nuevo): si el 3D no carga o aún no ha cargado, los textos de la portada
+  (capítulos, frases y tarjeta) siguen funcionando con el scroll sobre la escena dibujada.
+  Antes, si three.js fallaba, hero3d.js se detenía y esos textos quedaban invisibles.
+- En móvil (hasta 700 px) la portada ya no se queda "clavada": ocupa una pantalla, las tres
+  frases rotan solas con CSS y el 3D (si carga) usa menos resolución y sin suavizado.
+- Móvil: sin desenfoque de cristal ni nubes difuminadas (más fluido), botones de 40-44 px,
+  letra mínima de 12,5 px, cabecera en una sola fila hasta 320 px y el botón del asistente
+  se esconde al bajar y sobre la portada.
+- styles.css: corregida una declaración de fuente inválida (font:600 .85rem inherit) que
+  hacía que los botones usaran la letra por defecto del navegador.
+- No hay comprobación de integridad (SRI) en los scripts externos: no se pudo calcular el
+  hash sin acceso a internet. Si quieres máxima seguridad, descarga three.min.js r128 al
+  repositorio y cámbialo en hero-loader.js (primera dirección de la lista URLS).

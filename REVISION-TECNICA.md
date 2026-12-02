@@ -58,3 +58,10 @@ Las cuatro guías nuevas sugeridas están descritas en `PROPUESTAS-GUIAS-PENDIEN
 - Probado con Chromium: los 8 PDF abren correctamente (`pdfinfo`/`pdftotext`), conservan € y acentos, el enlace de WhatsApp es correcto y los valores no numéricos del enlace se ignoran. Sin errores de JavaScript ni desbordamiento en móvil de 390 px.
 - Privacidad: no se envía nada a servidores propios. Los números viajan en el enlace solo si el usuario pulsa el botón de WhatsApp. Ya se explica en `como-trabajamos.html`.
 - Pendiente: no se ha probado la descarga del PDF en Safari de iPhone, donde los navegadores a veces abren el PDF en otra pestaña en lugar de descargarlo.
+
+## Portada en móvil y carga del 3D (2 de diciembre de 2026)
+
+- Causa del problema: `hero3d.js` se cargaba a la vez que Three.js desde un solo servidor y, si fallaba, terminaba sin activar el resto de la portada. Resultado en móvil: frases y capítulo invisibles, tarjeta fija y dos pantallas de scroll vacías por la portada "clavada".
+- Solución: `hero-loader.js` (carga diferida con tres servidores y tiempos máximos), `hero-lite.js` (textos de la portada sin 3D), portada estática con frases rotatorias en móvil, DPR máximo 1,25 y sin antialias en móvil, y varios ajustes de CSS en `extras.css`.
+- Probado con Chromium (320, 360 y 390 px, y escritorio) SIN Three.js, que es el caso que fallaba: portada correcta, textos visibles, sin desbordes en las 28 páginas y sin errores de JavaScript. El respaldo de escritorio mueve capítulos, frases y tarjeta con el scroll.
+- NO probado: el 3D real en un teléfono. En el entorno de pruebas no hay acceso a Three.js, así que el camino con 3D activo solo se ha revisado por código (sintaxis y lógica). Conviene mirarlo en un móvil real, idealmente también dentro del navegador interno de TikTok e Instagram.

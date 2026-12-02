@@ -334,6 +334,18 @@
 
     addMsg('a', [h('p', { text: 'Hola, soy el asistente de CapitalClaro. Busco la respuesta en las guías, el diccionario y las calculadoras de esta web. ¿Qué quieres saber?' })]);
     fab.addEventListener('click', function () { A.open ? closeAssistant() : openAssistant(); });
+    var lastY = window.scrollY, tick = false;
+    window.addEventListener('scroll', function () {
+      if (tick) return; tick = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY, dy = y - lastY;
+        var hero = doc.querySelector('.hero3d'), inHero = hero && innerWidth <= 700 && y < hero.offsetHeight * 0.7;
+        if (inHero) fab.classList.add('ccx-fab-hide');
+        else if (y < 80 || dy < -6) fab.classList.remove('ccx-fab-hide'); else if (dy > 8) fab.classList.add('ccx-fab-hide');
+        lastY = y; tick = false;
+      });
+    }, { passive: true });
+    window.dispatchEvent(new Event('scroll'));
     fab.addEventListener('pointerenter', loadIndex, { once: true });
     close.addEventListener('click', closeAssistant);
     form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
