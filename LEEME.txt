@@ -85,3 +85,7 @@ PORTADA EN MÓVIL Y CARGA DEL 3D (2 de diciembre de 2026)
 - No hay comprobación de integridad (SRI) en los scripts externos: no se pudo calcular el
   hash sin acceso a internet. Si quieres máxima seguridad, descarga three.min.js r128 al
   repositorio y cámbialo en hero-loader.js (primera dirección de la lista URLS).
+
+COMPARTIR POR WHATSAPP EN GUÍAS Y CALENDARIO DE REDES (2 de diciembre de 2026)
+- Las 12 guías y el diccionario tienen ahora un botón "Enviar esta guía por WhatsApp" (extras.js, initPageShare).
+- redes/calendario-tiktok-instagram.md: plan de 4 semanas con ganchos y guion tipo.

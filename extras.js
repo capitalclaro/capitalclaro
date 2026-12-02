@@ -496,6 +496,19 @@
     prefillFromURL();
   }
 
-  function init() { addSearchButton(); buildAssistant(); initCalcs(); }
+  function initPageShare() {
+    if (doc.querySelector('.tool') || doc.getElementById('story')) return;
+    var p = location.pathname.split('/').pop();
+    var ok = /^(diccionario-financiero|que-es-invertir|interes-compuesto|inflacion|fondo-emergencia|fondos-indexados-etf|crear-presupuesto|regla-50-30-20|salir-de-deudas|hipoteca-que-puedo-permitirme|punto-equilibrio|validar-idea-negocio|marketing-contenidos)\.html$/.test(p);
+    var host = doc.querySelector('main') || doc.querySelector('article');
+    if (!ok || !host) return;
+    var t = (doc.querySelector('h1') || {}).textContent || doc.title;
+    var u = location.href.split('#')[0];
+    var a = h('a', { class: 'ccx-b ccx-wa ccx-pageshare', target: '_blank', rel: 'noopener noreferrer',
+      href: 'https://wa.me/?text=' + encodeURIComponent(t.trim() + ' — ' + u) }, [h('span', { text: 'Enviar esta guía por WhatsApp' })]);
+    var box = h('div', { class: 'ccx-act ccx-pagebar' }, [a]);
+    host.appendChild(box);
+  }
+  function init() { addSearchButton(); buildAssistant(); initCalcs(); initPageShare(); }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })();

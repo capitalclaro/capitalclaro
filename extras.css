@@ -168,3 +168,7 @@ body:has(#ck) .ccx-panel{bottom:104px;height:min(580px,calc(100vh - 124px))}
   header .tg{padding:7px 9px;font-size:.74rem}
   header .ccx-sb{min-width:34px;padding:7px}
 }
+
+.ccx-pagebar{max-width:900px;margin:32px auto 8px;padding:0 20px}
+.ccx-pageshare{display:inline-flex}
+@media(max-width:700px){.ccx-pageshare{width:100%}}
