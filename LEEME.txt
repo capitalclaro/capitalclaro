@@ -20,3 +20,39 @@ La portada conserva Three.js r128 desde cdnjs y carga hero3d.js y app.js al fina
 
 NOTA
 Este paquete solo actualiza la portada y el sistema 3D. No amplía aún los textos de las 12 guías ni modifica las calculadoras.
+
+
+----------------------------------------------------------------------
+ACTUALIZACIÓN DEL 1 DE DICIEMBRE DE 2026 · BUSCADOR, ASISTENTE Y NUEVOS CONTENIDOS
+----------------------------------------------------------------------
+Archivos nuevos:
+- extras.js y extras.css: buscador de la cabecera (también con "/" o Ctrl+K) y asistente
+  flotante. Se cargan en todas las páginas. No usan cookies ni almacenamiento.
+- search-index.json: índice de las guías, el diccionario y las calculadoras que usan el
+  buscador y el asistente.
+- como-trabajamos.html y diccionario-financiero.html (27 términos).
+- .tools/generar-indice.py: regenera search-index.json.
+
+CUÁNDO REGENERAR EL ÍNDICE
+Cada vez que añadas o cambies una guía, el diccionario o una calculadora, ejecuta en la
+raíz del repositorio:   python3 .tools/generar-indice.py
+y sube el search-index.json resultante. Si añades una guía nueva, añádela también a la
+lista INCLUIR del script. Recuerda incluir las páginas nuevas en sitemap.xml.
+
+ASISTENTE
+Por defecto responde solo con fragmentos del contenido de la web (no envía nada a
+ningún servidor). No es un modelo de IA. Para conectar una IA real hace falta un servicio
+propio (una función en la nube) que guarde la clave de API y reciba la pregunta; nunca
+pongas una clave en extras.js, porque cualquiera podría verla. Cuando lo tengas, escribe
+su dirección en la constante ENDPOINT al inicio de extras.js. Se enviarán la pregunta y
+los fragmentos encontrados (POST JSON: question, context) y se espera {"answer": "..."}.
+En ese caso hay que actualizar la política de privacidad, porque las preguntas saldrían
+del navegador.
+
+CAMBIOS EN PÁGINAS EXISTENTES
+- Menú y pie: enlaces a Diccionario y a Cómo trabajamos.
+- Guías: migas de pan, firma "Por el equipo de CapitalClaro" y autor en los datos de Article.
+- Categorías: migas de pan con datos BreadcrumbList.
+- herramientas.html y app.js: tres calculadoras nuevas (préstamo, fondo de emergencia y
+  punto de equilibrio).
+- Las páginas legales conservan su texto; solo cambian el menú, el pie y los scripts.

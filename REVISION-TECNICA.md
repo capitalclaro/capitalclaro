@@ -41,3 +41,13 @@ Las cuatro guías nuevas sugeridas están descritas en `PROPUESTAS-GUIAS-PENDIEN
 - Capa compartida `motion.css` + `motion.js` en todas las páginas: transición suave de tema, foco de luz en tarjetas, cinta de la portada con pausa al pasar el ratón, microinteracciones de botones. Todo respeta `prefers-reduced-motion`. Sin librerías ni vídeo.
 - Corrección de privacidad: Google Tag Manager estaba incrustado de forma fija en `index.html` y `guias.html` y se cargaba sin consentimiento. Se ha retirado; solo se carga desde `app.js` tras aceptar las cookies (como indica la política de cookies). No hay `noscript` de GTM porque no puede condicionarse al consentimiento.
 - Corrección móvil: la cabecera pegaba el contenido a los bordes en pantallas estrechas (`.bar` sin padding lateral).
+
+
+## Buscador, asistente y nuevos contenidos (1 de diciembre de 2026)
+
+- Nuevas páginas: `como-trabajamos.html` (método, fuentes, límites e independencia) y `diccionario-financiero.html` (27 términos con enlaces a las guías y datos `DefinedTermSet`). Ambas están en el sitemap, que ahora tiene 27 URL.
+- Buscador y asistente (`extras.js`, `extras.css`, `search-index.json`): sin librerías, sin cookies y sin almacenamiento. El índice se genera con `.tools/generar-indice.py` (20 páginas, unos 245 fragmentos, 89 KB). El asistente responde con fragmentos de la web, avisa cuando no encuentra respuesta y no da recomendaciones personalizadas. No usa ningún modelo de IA ni envía datos a terceros.
+- Migas de pan visibles y `BreadcrumbList` en las 12 guías y las 4 categorías; firma y `author` en las guías.
+- Calculadoras: de 5 a 8 (préstamo con cuota fija, fondo de emergencia y punto de equilibrio). Comprobada la cuota de ejemplo (10.000 € al 7 % a 5 años: 198,01 €).
+- Pruebas realizadas con Chromium automatizado (escritorio y móvil de 390 px): sin errores de JavaScript propios, sin desbordamiento horizontal, buscador y asistente operativos, 0 enlaces o anclas internas rotas y JSON-LD válido en todas las páginas.
+- Límites: no se ha medido Lighthouse. El `FAQPage` ya no suele generar resultados enriquecidos en Google para webs que no sean oficiales o de salud, por lo que no se ha ampliado. Sigue pendiente completar la identificación del titular (apellidos, NIF y contacto) en el aviso legal si se añade publicidad.
