@@ -89,3 +89,10 @@ PORTADA EN MÓVIL Y CARGA DEL 3D (2 de diciembre de 2026)
 COMPARTIR POR WHATSAPP EN GUÍAS Y CALENDARIO DE REDES (2 de diciembre de 2026)
 - Las 12 guías y el diccionario tienen ahora un botón "Enviar esta guía por WhatsApp" (extras.js, initPageShare).
 - redes/calendario-tiktok-instagram.md: plan de 4 semanas con ganchos y guion tipo.
+
+SEO Y PREPARACIÓN PARA EMAIL (3 de diciembre de 2026)
+- Revisadas las 29 páginas: todas tienen título, descripción, canonical, Open Graph, Twitter Card, h1 y alt en imágenes.
+- 404.html y categoria.html (plantilla) marcadas noindex para que Google no las indexe. sitemap.xml con lastmod actualizado.
+- Suscripción por email: NO implementada a propósito (sin formularios ni enlaces). Cuando se quiera, basta con
+  un servicio que dé una URL de formulario o de alta; se añadiría un bloque en el pie de las guías y en
+  index.html. Mientras tanto no hay nada visible que pueda fallar.
