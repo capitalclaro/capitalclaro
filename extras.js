@@ -542,7 +542,8 @@
       if (!x.id) x.id = 'sec-' + (i + 1);
       return h('li', {}, [h('a', { href: '#' + x.id, text: x.textContent.trim() })]);
     });
-    var box = h('div', { class: 'ccx-toc', role: 'navigation', 'aria-label': 'Índice de contenidos' }, [h('strong', { text: 'En esta guía' }), h('ol', {}, items)]);
+    var box = h('details', { class: 'ccx-toc', 'aria-label': 'Índice de contenidos' }, [h('summary', { text: 'En esta guía · ' + hs.length + ' apartados' }), h('ol', {}, items)]);
+    try { if (matchMedia('(min-width: 701px)').matches) box.open = true; } catch (e) {}
     hs[0].parentNode.insertBefore(box, hs[0]);
   }
   function init() { addSearchButton(); buildAssistant(); initCalcs(); initPageShare(); initTracking(); initTOC(); }

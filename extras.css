@@ -178,3 +178,8 @@ body:has(#ck) .ccx-panel{bottom:104px;height:min(580px,calc(100vh - 124px))}
 .ccx-toc ol{margin:0;padding-left:1.2rem;display:grid;gap:2px}
 .ccx-toc a{display:inline-block;padding:5px 0;min-height:32px;text-decoration:none}
 .ccx-toc a:hover{text-decoration:underline}
+.ccx-toc summary{cursor:pointer;font-weight:700;font-size:.95rem;min-height:40px;display:flex;align-items:center;list-style:none}
+.ccx-toc summary::-webkit-details-marker{display:none}
+.ccx-toc summary::after{content:"+";margin-left:auto;font-size:1.2rem}
+.ccx-toc[open] summary::after{content:"–"}
+.ccx-toc[open] summary{margin-bottom:6px}
