@@ -172,3 +172,9 @@ body:has(#ck) .ccx-panel{bottom:104px;height:min(580px,calc(100vh - 124px))}
 .ccx-pagebar{max-width:900px;margin:32px auto 8px;padding:0 20px}
 .ccx-pageshare{display:inline-flex}
 @media(max-width:700px){.ccx-pageshare{width:100%}}
+
+.ccx-toc{border:1px solid var(--line,rgba(127,127,127,.3));border-radius:12px;padding:14px 18px;margin:20px 0;max-width:46rem}
+.ccx-toc strong{display:block;margin-bottom:6px;font-size:.95rem}
+.ccx-toc ol{margin:0;padding-left:1.2rem;display:grid;gap:2px}
+.ccx-toc a{display:inline-block;padding:5px 0;min-height:32px;text-decoration:none}
+.ccx-toc a:hover{text-decoration:underline}

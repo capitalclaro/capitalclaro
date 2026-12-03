@@ -509,6 +509,42 @@
     var box = h('div', { class: 'ccx-act ccx-pagebar' }, [a]);
     host.appendChild(box);
   }
-  function init() { addSearchButton(); buildAssistant(); initCalcs(); initPageShare(); }
+  function track(name, params) {
+    try { window.dataLayer = window.dataLayer || []; var o = { event: name }; for (var k in params) o[k] = params[k]; window.dataLayer.push(o); } catch (e) {}
+  }
+  function initTracking() {
+    var used = {};
+    doc.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a,button'); if (!a) return;
+      var page = location.pathname.split('/').pop() || 'index.html';
+      if (a.classList.contains('ccx-pdf')) track('calc_pdf', { page: page });
+      else if (a.classList.contains('ccx-wa')) track('share_whatsapp', { page: page });
+      else if (a.id === 'cc-ai-btn') track('assistant_open', { page: page });
+      else if (a.tagName === 'A') {
+        var href = a.getAttribute('href') || '';
+        if (/herramientas\.html/.test(href)) track('click_tools', { page: page });
+        else if (/^https?:\/\/(www\.)?(tiktok|instagram)\.com/.test(href)) track('click_social', { url: href });
+        else if (/\.html/.test(href) && !/^https?:/.test(href)) track('click_guide', { page: page, target: href.split('#')[0] });
+      }
+    }, true);
+    [].forEach.call(doc.querySelectorAll('.tool'), function (t) {
+      t.addEventListener('input', function () {
+        var id = t.id || 'tool'; if (used[id]) return; used[id] = 1; track('calc_use', { tool: id });
+      }, { once: false });
+    });
+  }
+  function initTOC() {
+    var host = doc.querySelector('main article') || doc.querySelector('article') || doc.querySelector('main');
+    if (!host || doc.querySelector('.tool') || doc.getElementById('story') || host.querySelector('.ccx-toc')) return;
+    var hs = [].filter.call(host.querySelectorAll('h2'), function (x) { return x.textContent.trim().length > 2; });
+    if (hs.length < 4) return;
+    var items = hs.map(function (x, i) {
+      if (!x.id) x.id = 'sec-' + (i + 1);
+      return h('li', {}, [h('a', { href: '#' + x.id, text: x.textContent.trim() })]);
+    });
+    var box = h('div', { class: 'ccx-toc', role: 'navigation', 'aria-label': 'Índice de contenidos' }, [h('strong', { text: 'En esta guía' }), h('ol', {}, items)]);
+    hs[0].parentNode.insertBefore(box, hs[0]);
+  }
+  function init() { addSearchButton(); buildAssistant(); initCalcs(); initPageShare(); initTracking(); initTOC(); }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })();

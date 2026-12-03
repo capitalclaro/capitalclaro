@@ -96,3 +96,14 @@ SEO Y PREPARACIÓN PARA EMAIL (3 de diciembre de 2026)
 - Suscripción por email: NO implementada a propósito (sin formularios ni enlaces). Cuando se quiera, basta con
   un servicio que dé una URL de formulario o de alta; se añadiría un bloque en el pie de las guías y en
   index.html. Mientras tanto no hay nada visible que pueda fallar.
+
+MEDICIÓN, ÍNDICE Y ADSENSE (3 de diciembre de 2026)
+- extras.js envía eventos a GTM (dataLayer): calc_use (primer uso de cada calculadora), calc_pdf, share_whatsapp,
+  assistant_open, click_tools, click_guide, click_social. Solo llegan a Google si el visitante acepta cookies,
+  porque GTM se carga tras el consentimiento. En GTM hay que crear un activador por cada evento y una etiqueta
+  de evento de GA4 (hace falta hacerlo una vez en la interfaz de GTM).
+- Las guías con 4 o más apartados (h2) muestran un índice "En esta guía" generado automáticamente.
+- index.html incluye datos estructurados Organization y WebSite.
+- ADSENSE (preparación, sin código publicitario): no se ha insertado ningún anuncio ni ads.txt. Para solicitarlo hará
+  falta un dominio propio (AdSense no admite subdominios github.io) y que el titular se identifique en el aviso legal.
+  Cuando se obtenga, se reservarán huecos al final de las guías y bajo las calculadoras, nunca sobre el contenido.
