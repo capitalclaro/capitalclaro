@@ -23,10 +23,14 @@
   }
   if (weak || !webgl()) { d.documentElement.classList.add('hero-lite'); return; }
 
+  /* Primero la copia propia (vendor/); los CDN son respaldo y se verifican con SRI
+     (hash SHA-384 de three@0.128.0/build/three.min.js). Si un CDN sirviera otro
+     contenido, el navegador lo rechaza y se pasa al siguiente. */
+  var SRI = 'sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';
   var URLS = [
-    'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
-    'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
-    'https://unpkg.com/three@0.128.0/build/three.min.js'
+    { src: 'vendor/three-r128.min.js' },
+    { src: 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js', sri: SRI },
+    { src: 'https://unpkg.com/three@0.128.0/build/three.min.js', sri: SRI }
   ];
 
   function start3D() {
@@ -46,7 +50,8 @@
     s.onload = function () { if (done) return; done = true; clearTimeout(t); if (w.THREE) start3D(); else tryLoad(i + 1); };
     s.onerror = next;
     s.async = true;
-    s.src = URLS[i];
+    if (URLS[i].sri) { s.integrity = URLS[i].sri; s.crossOrigin = 'anonymous'; }
+    s.src = URLS[i].src;
     d.head.appendChild(s);
   }
   function kick() {

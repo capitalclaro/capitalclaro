@@ -16,7 +16,7 @@ INSTALACIÓN EN GITHUB
 6. No sustituyas app.js ni las páginas legales con este paquete.
 
 DEPENDENCIAS
-La portada conserva Three.js r128 desde cdnjs y carga hero3d.js y app.js al final del body.
+La portada usa Three.js r128 (copia propia en vendor/, con jsDelivr y unpkg como respaldo con SRI) y carga hero3d.js y app.js al final del body.
 
 NOTA
 Este paquete solo actualiza la portada y el sistema 3D. No amplía aún los textos de las 12 guías ni modifica las calculadoras.
