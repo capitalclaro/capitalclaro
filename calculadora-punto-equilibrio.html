@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de punto de equilibrio — CapitalClaro</title>
+<meta name="description" content="Calculadora gratuita de punto de equilibrio: cuántas unidades vender al mes para cubrir costes fijos y variables. Estimación sencilla.">
+<meta name="theme-color" content="#FBF8F1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="CapitalClaro">
+<meta property="og:title" content="Calculadora de punto de equilibrio — CapitalClaro">
+<meta property="og:description" content="Calculadora gratuita de punto de equilibrio: cuántas unidades vender al mes para cubrir costes fijos y variables. Estimación sencilla.">
+<meta property="og:url" content="https://elcapitalclaro.com/calculadora-punto-equilibrio.html">
+<meta property="og:image" content="https://elcapitalclaro.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CapitalClaro: guías y calculadoras de ahorro e inversión">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://elcapitalclaro.com/og-image.jpg">
+<link rel="canonical" href="https://elcapitalclaro.com/calculadora-punto-equilibrio.html">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('cc-theme2');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de punto de equilibrio",
+  "description": "Calculadora gratuita de punto de equilibrio: cuántas unidades vender al mes para cubrir costes fijos y variables. Estimación sencilla.",
+  "url": "https://elcapitalclaro.com/calculadora-punto-equilibrio.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "es-ES",
+  "isAccessibleForFree": true,
+  "dateModified": "2026-12-13",
+  "publisher": {
+    "@type": "Organization",
+    "name": "CapitalClaro",
+    "url": "https://elcapitalclaro.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://elcapitalclaro.com/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Herramientas",
+      "item": "https://elcapitalclaro.com/herramientas.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de punto de equilibrio",
+      "item": "https://elcapitalclaro.com/calculadora-punto-equilibrio.html"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="extras.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div id="prog"></div>
+<header>
+  <div class="w bar">
+    <a class="brand" href="index.html"><span class="logo">CC</span>CapitalClaro</a>
+    <nav aria-label="Navegación principal">
+      <a href="guias.html">Guías</a>
+      <a href="herramientas.html">Herramientas</a><a href="diccionario-financiero.html">Diccionario</a>
+      <a href="sobre.html">Sobre nosotros</a>
+    </nav>
+    <button class="tg" id="th" aria-label="Cambiar entre tema claro y oscuro">☾ Oscuro</button>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="w narrow">
+    <nav class="crumbs" aria-label="Migas de pan"><ol><li><a href="index.html">Inicio</a></li><li><a href="herramientas.html">Herramientas</a></li><li aria-current="page">Calculadora de punto de equilibrio</li></ol></nav>
+    <p class="article-meta">CALCULADORA · 2 MIN</p>
+    <h1>Calculadora de punto de equilibrio</h1>
+    <p class="lead">Si tienes o estás pensando en montar un negocio, el punto de equilibrio te dice cuántas unidades tienes que vender al mes para no perder dinero.</p>
+  </div>
+  <div class="w">
+    <div class="tool" id="equilibrio" data-title="Punto de equilibrio"><div><h2 class="h2" style="font-size:1.5rem">Haz tu cálculo</h2><p class="sub" style="margin-bottom:16px">Descubre cuántas unidades debes vender al mes para cubrir tus costes. Es una estimación sencilla: no incluye impuestos ni cambios de precio.</p><div class="f"><label>Costes fijos al mes (€)<input id="p_f" type="number" min="0" step="10" value="1500"></label><label>Precio de venta por unidad (€)<input id="p_p" type="number" min="0" step="0.5" value="25"></label><label>Coste variable por unidad (€)<input id="p_v" type="number" min="0" step="0.5" value="10"></label></div></div><div class="res" aria-live="polite"><small>Unidades para llegar al equilibrio</small><b id="p_o">—</b><small id="p_n"></small><small id="p_s"></small></div></div>
+  </div>
+  <article class="w narrow">
+    <h2>Qué estás calculando</h2>
+    <p>Calcula las unidades que debes vender al mes para cubrir tus costes. Necesita tres datos:</p>
+    <ul>
+      <li><strong>Costes fijos al mes:</strong> los que pagas venda lo que venda, como alquiler, cuotas o herramientas.</li>
+      <li><strong>Precio de venta por unidad:</strong> usa el precio sin IVA, porque el IVA que cobras no es ingreso tuyo.</li>
+      <li><strong>Coste variable por unidad:</strong> lo que te cuesta producir o entregar cada unidad.</li>
+    </ul>
+
+    <h2>Cómo leer el resultado</h2>
+    <p>Las unidades de equilibrio se calculan dividiendo los costes fijos entre el margen por unidad (precio menos coste variable). Debajo verás ese margen y los ingresos que necesitas. Si el precio no supera el coste variable, no hay punto de equilibrio posible.</p>
+
+    <h2>Un ejemplo</h2>
+    <div class="article-box"><p>Con 1.500 € de costes fijos al mes, un precio de 25 € y un coste variable de 10 € por unidad, el margen es de 15 € y necesitas vender 100 unidades al mes, es decir, 2.500 € de ingresos.</p></div>
+
+    <h2>Qué no tiene en cuenta</h2>
+    <p>Es una estimación sencilla: no incluye impuestos ni cambios de precio, y supone que todas las unidades tienen el mismo precio y coste. Comprueba en fuentes oficiales cómo se tratan el IVA y otros impuestos en tu caso.</p>
+
+    <h2>Sigue aprendiendo</h2>
+    <ul>
+      <li><a href="punto-equilibrio.html">Punto de equilibrio: cuánto necesitas vender</a></li>
+      <li><a href="validar-idea-negocio.html">Cómo validar una idea de negocio</a></li>
+      <li><a href="calculadora-presupuesto-50-30-20.html">Calculadora del presupuesto 50/30/20</a></li>
+      <li><a href="herramientas.html">Ver todas las herramientas</a></li>
+    </ul>
+
+    <p class="article-meta">Última revisión: <time datetime="2026-12-13">13 de diciembre de 2026</time>. Los cálculos se hacen en tu dispositivo: lo que escribes no se envía a ningún servidor.</p>
+    <p class="article-box">Resultado orientativo con fines educativos. No es asesoramiento financiero personalizado ni una recomendación para contratar productos.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="w">
+    <b class="brand">CapitalClaro</b>
+    <div class="links">
+      <a href="sobre.html">Sobre nosotros</a><a href="como-trabajamos.html">Cómo trabajamos</a><a href="diccionario-financiero.html">Diccionario</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="aviso-legal.html">Aviso legal</a>
+      <a href="descargo.html">Aviso financiero</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+    <p>Información clara para decisiones mejor informadas. Contenido educativo: no constituye asesoramiento financiero personalizado.</p>
+    <p>© 2026 CapitalClaro</p>
+  </div>
+</footer>
+<script src="app.js"></script><script src="motion.js" defer></script>
+<script src="extras.js" defer></script>
+</body>
+</html>

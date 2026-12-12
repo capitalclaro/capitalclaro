@@ -183,3 +183,14 @@ body:has(#ck) .ccx-panel{bottom:104px;height:min(580px,calc(100vh - 124px))}
 .ccx-toc summary::after{content:"+";margin-left:auto;font-size:1.2rem}
 .ccx-toc[open] summary::after{content:"–"}
 .ccx-toc[open] summary{margin-bottom:6px}
+
+/* Páginas de calculadora: buen aspecto en móvil */
+.tool>*{min-width:0}
+.tool .f input,.tool .f select{min-width:0;max-width:100%}
+.res b{overflow-wrap:anywhere}
+@media(max-width:520px){
+  .tool{padding:22px 16px;gap:20px;border-radius:20px}
+  .res{padding:20px 16px;border-radius:16px}
+  .res b{font-size:clamp(1.7rem,9vw,2.2rem)}
+}
+.tool h2{margin-top:0}

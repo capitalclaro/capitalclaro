@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de interés compuesto — CapitalClaro</title>
+<meta name="description" content="Calculadora gratuita de interés compuesto: estima cómo crece un ahorro con aportaciones mensuales. Orientativa, sin impuestos ni comisiones.">
+<meta name="theme-color" content="#FBF8F1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="CapitalClaro">
+<meta property="og:title" content="Calculadora de interés compuesto — CapitalClaro">
+<meta property="og:description" content="Calculadora gratuita de interés compuesto: estima cómo crece un ahorro con aportaciones mensuales. Orientativa, sin impuestos ni comisiones.">
+<meta property="og:url" content="https://elcapitalclaro.com/calculadora-interes-compuesto.html">
+<meta property="og:image" content="https://elcapitalclaro.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CapitalClaro: guías y calculadoras de ahorro e inversión">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://elcapitalclaro.com/og-image.jpg">
+<link rel="canonical" href="https://elcapitalclaro.com/calculadora-interes-compuesto.html">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('cc-theme2');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de interés compuesto",
+  "description": "Calculadora gratuita de interés compuesto: estima cómo crece un ahorro con aportaciones mensuales. Orientativa, sin impuestos ni comisiones.",
+  "url": "https://elcapitalclaro.com/calculadora-interes-compuesto.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "es-ES",
+  "isAccessibleForFree": true,
+  "dateModified": "2026-12-13",
+  "publisher": {
+    "@type": "Organization",
+    "name": "CapitalClaro",
+    "url": "https://elcapitalclaro.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://elcapitalclaro.com/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Herramientas",
+      "item": "https://elcapitalclaro.com/herramientas.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de interés compuesto",
+      "item": "https://elcapitalclaro.com/calculadora-interes-compuesto.html"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="extras.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div id="prog"></div>
+<header>
+  <div class="w bar">
+    <a class="brand" href="index.html"><span class="logo">CC</span>CapitalClaro</a>
+    <nav aria-label="Navegación principal">
+      <a href="guias.html">Guías</a>
+      <a href="herramientas.html">Herramientas</a><a href="diccionario-financiero.html">Diccionario</a>
+      <a href="sobre.html">Sobre nosotros</a>
+    </nav>
+    <button class="tg" id="th" aria-label="Cambiar entre tema claro y oscuro">☾ Oscuro</button>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="w narrow">
+    <nav class="crumbs" aria-label="Migas de pan"><ol><li><a href="index.html">Inicio</a></li><li><a href="herramientas.html">Herramientas</a></li><li aria-current="page">Calculadora de interés compuesto</li></ol></nav>
+    <p class="article-meta">CALCULADORA · 2 MIN</p>
+    <h1>Calculadora de interés compuesto</h1>
+    <p class="lead">Estima cuánto podría crecer un ahorro si guardas una cantidad cada mes y los intereses se suman al capital. Cambia los datos y compara escenarios: es una cifra orientativa, no una promesa de rentabilidad.</p>
+  </div>
+  <div class="w">
+    <div class="tool" id="interes" data-title="Interés compuesto"><div><h2 class="h2" style="font-size:1.5rem">Haz tu cálculo</h2><p class="sub" style="margin-bottom:16px">Mira cómo puede crecer tu ahorro con aportaciones mensuales (sin impuestos ni comisiones).</p><div class="f"><label>Capital inicial (€)<input id="a" type="number" min="0" step="1" value="1000"></label><label>Aportación mensual (€)<input id="b" type="number" min="0" step="1" value="200"></label><label>Interés anual (%)<input id="r" type="number" min="0" step="0.1" value="5"></label><label>Años<input id="y" type="number" min="0" step="1" value="10"></label></div></div><div class="res" aria-live="polite"><small>Capital final estimado</small><b id="o1">—</b><small id="o2"></small></div></div>
+  </div>
+  <article class="w narrow">
+    <h2>Qué estás calculando</h2>
+    <p>Calcula el capital final de un ahorro que recibe una aportación mensual constante y un interés anual fijo, con capitalización mensual. Necesita cuatro datos:</p>
+    <ul>
+      <li><strong>Capital inicial:</strong> lo que ya tienes ahorrado hoy.</li>
+      <li><strong>Aportación mensual:</strong> lo que añadirás cada mes.</li>
+      <li><strong>Interés anual:</strong> la rentabilidad anual que quieres suponer. Usa valores prudentes.</li>
+      <li><strong>Años:</strong> durante cuánto tiempo mantienes el ahorro.</li>
+    </ul>
+
+    <h2>Cómo leer el resultado</h2>
+    <p>El número grande es el capital final estimado. Debajo verás cuánto has aportado tú y cuántos intereses se habrían generado. Cuanto más tiempo pasa, mayor es la parte que viene de los intereses y no de tus aportaciones: ese es el efecto del interés compuesto.</p>
+
+    <h2>Un ejemplo</h2>
+    <div class="article-box"><p>Con 1.000 € de capital inicial, 200 € al mes, un 5 % anual y 10 años, el resultado es de unos 32.703 €: 25.000 € aportados por ti y 7.703 € de intereses.</p></div>
+
+    <h2>Qué no tiene en cuenta</h2>
+    <p>Supone un tipo constante todos los años, algo que en la práctica casi nunca ocurre. No incluye impuestos, comisiones ni inflación. Prueba varios valores, incluido 0 %, para ver cuánto depende el resultado de la rentabilidad que supongas.</p>
+
+    <h2>Sigue aprendiendo</h2>
+    <ul>
+      <li><a href="interes-compuesto.html">Qué es el interés compuesto y por qué importa el tiempo</a></li>
+      <li><a href="inflacion.html">Qué es la inflación y cómo afecta a tus ahorros</a></li>
+      <li><a href="calculadora-objetivo-ahorro.html">Calculadora de objetivo de ahorro</a></li>
+      <li><a href="herramientas.html">Ver todas las herramientas</a></li>
+    </ul>
+
+    <p class="article-meta">Última revisión: <time datetime="2026-12-13">13 de diciembre de 2026</time>. Los cálculos se hacen en tu dispositivo: lo que escribes no se envía a ningún servidor.</p>
+    <p class="article-box">Resultado orientativo con fines educativos. No es asesoramiento financiero personalizado ni una recomendación para contratar productos.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="w">
+    <b class="brand">CapitalClaro</b>
+    <div class="links">
+      <a href="sobre.html">Sobre nosotros</a><a href="como-trabajamos.html">Cómo trabajamos</a><a href="diccionario-financiero.html">Diccionario</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="aviso-legal.html">Aviso legal</a>
+      <a href="descargo.html">Aviso financiero</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+    <p>Información clara para decisiones mejor informadas. Contenido educativo: no constituye asesoramiento financiero personalizado.</p>
+    <p>© 2026 CapitalClaro</p>
+  </div>
+</footer>
+<script src="app.js"></script><script src="motion.js" defer></script>
+<script src="extras.js" defer></script>
+</body>
+</html>

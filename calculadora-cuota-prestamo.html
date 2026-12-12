@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de cuota de un préstamo — CapitalClaro</title>
+<meta name="description" content="Calculadora gratuita de cuota de un préstamo con cuota fija: cuota mensual, total a devolver e intereses. No incluye comisiones ni seguros.">
+<meta name="theme-color" content="#FBF8F1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="CapitalClaro">
+<meta property="og:title" content="Calculadora de cuota de un préstamo — CapitalClaro">
+<meta property="og:description" content="Calculadora gratuita de cuota de un préstamo con cuota fija: cuota mensual, total a devolver e intereses. No incluye comisiones ni seguros.">
+<meta property="og:url" content="https://elcapitalclaro.com/calculadora-cuota-prestamo.html">
+<meta property="og:image" content="https://elcapitalclaro.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CapitalClaro: guías y calculadoras de ahorro e inversión">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://elcapitalclaro.com/og-image.jpg">
+<link rel="canonical" href="https://elcapitalclaro.com/calculadora-cuota-prestamo.html">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('cc-theme2');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de cuota de un préstamo",
+  "description": "Calculadora gratuita de cuota de un préstamo con cuota fija: cuota mensual, total a devolver e intereses. No incluye comisiones ni seguros.",
+  "url": "https://elcapitalclaro.com/calculadora-cuota-prestamo.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "es-ES",
+  "isAccessibleForFree": true,
+  "dateModified": "2026-12-13",
+  "publisher": {
+    "@type": "Organization",
+    "name": "CapitalClaro",
+    "url": "https://elcapitalclaro.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://elcapitalclaro.com/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Herramientas",
+      "item": "https://elcapitalclaro.com/herramientas.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de cuota de un préstamo",
+      "item": "https://elcapitalclaro.com/calculadora-cuota-prestamo.html"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="extras.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div id="prog"></div>
+<header>
+  <div class="w bar">
+    <a class="brand" href="index.html"><span class="logo">CC</span>CapitalClaro</a>
+    <nav aria-label="Navegación principal">
+      <a href="guias.html">Guías</a>
+      <a href="herramientas.html">Herramientas</a><a href="diccionario-financiero.html">Diccionario</a>
+      <a href="sobre.html">Sobre nosotros</a>
+    </nav>
+    <button class="tg" id="th" aria-label="Cambiar entre tema claro y oscuro">☾ Oscuro</button>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="w narrow">
+    <nav class="crumbs" aria-label="Migas de pan"><ol><li><a href="index.html">Inicio</a></li><li><a href="herramientas.html">Herramientas</a></li><li aria-current="page">Calculadora de cuota de un préstamo</li></ol></nav>
+    <p class="article-meta">CALCULADORA · 2 MIN</p>
+    <h1>Calculadora de cuota de un préstamo</h1>
+    <p class="lead">Calcula cuánto pagarías cada mes por un préstamo con cuota fija y qué parte de lo que devuelves serían intereses.</p>
+  </div>
+  <div class="w">
+    <div class="tool" id="prestamo" data-title="Cuota de un préstamo"><div><h2 class="h2" style="font-size:1.5rem">Haz tu cálculo</h2><p class="sub" style="margin-bottom:16px">Calcula la cuota mensual y el coste total en intereses con cuota fija. No incluye comisiones ni seguros, así que la TAE real puede ser mayor.</p><div class="f"><label>Importe del préstamo (€)<input id="l_c" type="number" min="0" step="100" value="10000"></label><label>Tipo de interés nominal, TIN (%)<input id="l_r" type="number" min="0" step="0.1" value="7"></label><label>Plazo (años)<input id="l_y" type="number" min="1" step="1" value="5"></label></div></div><div class="res" aria-live="polite"><small>Cuota mensual estimada</small><b id="l_o">—</b><small id="l_s"></small></div></div>
+  </div>
+  <article class="w narrow">
+    <h2>Qué estás calculando</h2>
+    <p>Calcula la cuota mensual de un préstamo con cuota fija, el total a devolver y los intereses. Necesita tres datos:</p>
+    <ul>
+      <li><strong>Importe del préstamo:</strong> la cantidad que te prestan.</li>
+      <li><strong>TIN:</strong> el tipo de interés nominal anual. La TAE incluye además comisiones y otros gastos, por eso la TAE real suele ser mayor.</li>
+      <li><strong>Plazo:</strong> en cuántos años lo devolverás.</li>
+    </ul>
+
+    <h2>Cómo leer el resultado</h2>
+    <p>El número grande es la cuota mensual. Debajo verás el total que devolverías y cuántos de esos euros son intereses. Compara plazos: una cuota menor suele significar pagar más intereses en total.</p>
+
+    <h2>Un ejemplo</h2>
+    <div class="article-box"><p>Para un préstamo de 10.000 € al 7 % durante 5 años, la cuota es de 198,01 € al mes; devolverías 11.880,72 € en total, de los que 1.880,72 € serían intereses.</p></div>
+
+    <h2>Qué no tiene en cuenta</h2>
+    <p>No incluye comisiones, seguros ni gastos de apertura, y supone cuota fija y tipo constante. Si el préstamo tiene tipo variable o condiciones especiales, el resultado real puede ser distinto. Pide siempre la oferta oficial de la entidad.</p>
+
+    <h2>Sigue aprendiendo</h2>
+    <ul>
+      <li><a href="salir-de-deudas.html">Cómo salir de deudas: bola de nieve o avalancha</a></li>
+      <li><a href="hipoteca-que-puedo-permitirme.html">Qué hipoteca puedes permitirte: cuentas básicas</a></li>
+      <li><a href="diccionario-financiero.html">Diccionario financiero</a></li>
+      <li><a href="herramientas.html">Ver todas las herramientas</a></li>
+    </ul>
+
+    <p class="article-meta">Última revisión: <time datetime="2026-12-13">13 de diciembre de 2026</time>. Los cálculos se hacen en tu dispositivo: lo que escribes no se envía a ningún servidor.</p>
+    <p class="article-box">Resultado orientativo con fines educativos. No es asesoramiento financiero personalizado ni una recomendación para contratar productos.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="w">
+    <b class="brand">CapitalClaro</b>
+    <div class="links">
+      <a href="sobre.html">Sobre nosotros</a><a href="como-trabajamos.html">Cómo trabajamos</a><a href="diccionario-financiero.html">Diccionario</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="aviso-legal.html">Aviso legal</a>
+      <a href="descargo.html">Aviso financiero</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+    <p>Información clara para decisiones mejor informadas. Contenido educativo: no constituye asesoramiento financiero personalizado.</p>
+    <p>© 2026 CapitalClaro</p>
+  </div>
+</footer>
+<script src="app.js"></script><script src="motion.js" defer></script>
+<script src="extras.js" defer></script>
+</body>
+</html>
