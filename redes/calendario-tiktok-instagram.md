@@ -1,6 +1,6 @@
 # Calendario de contenido · TikTok e Instagram (4 semanas)
 
-Ritmo: 3 vídeos cortos por semana (15-30 s). Cada uno acaba con "Guía completa en capitalclaro.github.io/capitalclaro" (enlace en la bio).
+Ritmo: 3 vídeos cortos por semana (15-30 s). Cada uno acaba con "Guía completa en elcapitalclaro.com/" (enlace en la bio).
 Formato: gancho (3 s) → idea en 3 pasos → cierre con pregunta. Sin prometer rentabilidades.
 
 | Sem | Día | Tema | Gancho | Enlace |
