@@ -107,3 +107,21 @@ MEDICIÓN, ÍNDICE Y ADSENSE (3 de diciembre de 2026)
 - ADSENSE (preparación, sin código publicitario): no se ha insertado ningún anuncio ni ads.txt. Para solicitarlo hará
   falta un dominio propio (AdSense no admite subdominios github.io) y que el titular se identifique en el aviso legal.
   Cuando se obtenga, se reservarán huecos al final de las guías y bajo las calculadoras, nunca sobre el contenido.
+
+
+----------------------------------------------------------------------
+ACTUALIZACIÓN DEL 13 DE DICIEMBRE DE 2026 · HERRAMIENTAS EN PÁGINAS PROPIAS
+----------------------------------------------------------------------
+- herramientas.html ahora es un catálogo de tarjetas (dibujo + nombre), como las guías.
+- Cada calculadora tiene su página: calculadora-interes-compuesto, calculadora-objetivo-ahorro,
+  calculadora-presupuesto-50-30-20, calculadora-cuota-hipoteca, calculadora-cuota-prestamo,
+  calculadora-fondo-emergencia y calculadora-punto-equilibrio (.html). Cada una explica qué
+  calcula, cómo leer el resultado, un ejemplo y sus límites.
+- Se retira la calculadora del IVA (7 calculadoras en total).
+- Los enlaces antiguos (herramientas.html#interes, etc.) redirigen a la página nueva
+  conservando los datos del enlace.
+- El PDF incluye ahora un apartado "Resumen" con qué se calcula y una frase con los datos
+  del usuario y el resultado (extras.js: buildSummary). Si añades una calculadora nueva,
+  añade su frase en el objeto S de buildSummary.
+- Los bloques .tool llevan data-title (nombre que sale en el PDF).
+- Tras añadir o cambiar una calculadora: python3 .tools/generar-indice.py y actualizar sitemap.xml.

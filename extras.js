@@ -367,7 +367,8 @@
   /* ---------- calculadoras: descargar PDF, enviar por WhatsApp y enlace con los datos ---------- */
   function clean(t) { return String(t).replace(/ /g, ' ').replace(/[ \t]+/g, ' ').trim(); }
   function readTool(t) {
-    var title = clean((t.querySelector('h2') || {}).textContent || 'Calculadora');
+    var title = clean(t.getAttribute('data-title') || (t.querySelector('h2') || {}).textContent || 'Calculadora');
+    var desc = clean((t.querySelector('.sub') || {}).textContent || '');
     var inputs = [].slice.call(t.querySelectorAll('input,select')).map(function (i) {
       var lab = i.closest('label'), name = '';
       if (lab) [].forEach.call(lab.childNodes, function (n) { if (n.nodeType === 3) name += n.data; });
@@ -380,7 +381,26 @@
       if (c.classList.contains('ccx-act')) return;
       clean(c.innerText).split(/\n+/).forEach(function (l) { l = clean(l); if (l) res.push({ t: l, strong: c.tagName === 'B' }); });
     });
-    return { id: t.id, title: title, inputs: inputs, results: res };
+    return { id: t.id, title: title, desc: desc, inputs: inputs, results: res };
+  }
+  /* Resumen en lenguaje sencillo de lo que se ha calculado, con los datos del usuario (para el PDF) */
+  function buildSummary(d) {
+    var v = {}; d.inputs.forEach(function (i) { v[i.id] = i.v; });
+    var strong = '', rest = [], all = [];
+    d.results.forEach(function (r) { if (r.strong && !strong) strong = r.t; else if (!r.strong) rest.push(r.t); if (r.strong) all.push(r.t); });
+    var bad = !strong || strong === '—';
+    if (bad) return 'Con los datos introducidos no se puede obtener un resultado. Revisa los valores e inténtalo de nuevo.';
+    var tail = rest.filter(function (x) { return x.indexOf(' ') !== -1 && /\d/.test(x); }).join('. ');
+    var S = {
+      interes: function () { return 'Con un capital inicial de ' + v.a + ' €, aportando ' + v.b + ' € al mes durante ' + v.y + ' años a un interés anual del ' + v.r + ' %, tu ahorro llegaría a unos ' + strong + '. ' + tail + '.'; },
+      ahorro: function () { return 'Para reunir ' + v.s_g + ' € en ' + v.s_y + ' años, partiendo de ' + v.s_p + ' € ya ahorrados y con un interés anual del ' + v.s_r + ' %, tendrías que ahorrar unos ' + strong + ' al mes.'; },
+      regla: function () { return 'Con unos ingresos netos de ' + v.b_i + ' € al mes, la regla 50/30/20 propone este reparto: ' + all.join('; ') + '.'; },
+      hipoteca: function () { return 'Con unos ingresos netos de ' + v.h_i + ' € al mes y ' + v.h_d + ' € de otras cuotas de deuda, la cuota máxima orientativa estaría entre ' + strong.replace(/\s*–\s*/, ' y ') + '. Para una vivienda de ' + v.h_p + ' €, el ahorro previo orientativo (aprox. 30 % del precio) sería de unos ' + ((tail.match(/:\s*([^:]*)$/) || [0, '—'])[1]) + '.'; },
+      prestamo: function () { return 'Un préstamo de ' + v.l_c + ' € a ' + v.l_y + ' años con un TIN del ' + v.l_r + ' % tendría una cuota de unos ' + strong + ' al mes. ' + tail + '.'; },
+      emergencia: function () { return 'Para cubrir ' + v.e_m + ' meses de gastos esenciales (' + v.e_g + ' € al mes) necesitarías reunir ' + strong + '. ' + tail; },
+      equilibrio: function () { return 'Con costes fijos de ' + v.p_f + ' € al mes, un precio de venta de ' + v.p_p + ' € y un coste variable de ' + v.p_v + ' € por unidad, tendrías que vender ' + strong + ' al mes para cubrir tus costes. ' + tail + '.'; }
+    };
+    try { return S[d.id] ? S[d.id]().replace(/\.\.+/g, '.').replace(/\s+/g, ' ').replace(/(\d) ([€%])/g, '$1 $2').trim() : ''; } catch (e) { return ''; }
   }
   function pageBase() { return location.origin + location.pathname; }
   function shareURL(d) {
@@ -435,7 +455,15 @@
     text(M, 794, 26, true, '1 1 1', 'CapitalClaro');
     text(M, 768, 13, false, '0.93 0.9 0.84', 'Calculadora: ' + d.title);
     y = 705;
-    text(M, y, 10, false, GREY, 'Calculado el ' + new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })); y -= 34;
+    text(M, y, 10, false, GREY, 'Calculado el ' + new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })); y -= 30;
+    var sm = buildSummary(d);
+    if (d.desc || sm) {
+      text(M, y, 13, true, NAVY, 'Resumen'); y -= 22;
+      if (d.desc) para('Qué estás calculando: ' + d.desc, 10.5, false, GREY, 15);
+      if (d.desc && sm) y -= 6;
+      if (sm) para(sm, 11.5, true, INK, 17);
+      y -= 20;
+    }
     text(M, y, 13, true, NAVY, 'Datos que has introducido'); y -= 22;
     d.inputs.forEach(function (i) { para(i.k + ': ' + i.v, 11.5, false, INK, 18); });
     y -= 16; rect(GOLD, M, y + 8, 60, 2); y -= 16;

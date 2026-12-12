@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de cuota de hipoteca orientativa — CapitalClaro</title>
+<meta name="description" content="Calculadora gratuita de cuota de hipoteca orientativa según tus ingresos y deudas, y ahorro previo aproximado. No sustituye a un banco.">
+<meta name="theme-color" content="#FBF8F1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="CapitalClaro">
+<meta property="og:title" content="Calculadora de cuota de hipoteca orientativa — CapitalClaro">
+<meta property="og:description" content="Calculadora gratuita de cuota de hipoteca orientativa según tus ingresos y deudas, y ahorro previo aproximado. No sustituye a un banco.">
+<meta property="og:url" content="https://elcapitalclaro.com/calculadora-cuota-hipoteca.html">
+<meta property="og:image" content="https://elcapitalclaro.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CapitalClaro: guías y calculadoras de ahorro e inversión">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://elcapitalclaro.com/og-image.jpg">
+<link rel="canonical" href="https://elcapitalclaro.com/calculadora-cuota-hipoteca.html">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('cc-theme2');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de cuota de hipoteca orientativa",
+  "description": "Calculadora gratuita de cuota de hipoteca orientativa según tus ingresos y deudas, y ahorro previo aproximado. No sustituye a un banco.",
+  "url": "https://elcapitalclaro.com/calculadora-cuota-hipoteca.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "es-ES",
+  "isAccessibleForFree": true,
+  "dateModified": "2026-12-13",
+  "publisher": {
+    "@type": "Organization",
+    "name": "CapitalClaro",
+    "url": "https://elcapitalclaro.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://elcapitalclaro.com/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Herramientas",
+      "item": "https://elcapitalclaro.com/herramientas.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de cuota de hipoteca orientativa",
+      "item": "https://elcapitalclaro.com/calculadora-cuota-hipoteca.html"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="extras.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div id="prog"></div>
+<header>
+  <div class="w bar">
+    <a class="brand" href="index.html"><span class="logo">CC</span>CapitalClaro</a>
+    <nav aria-label="Navegación principal">
+      <a href="guias.html">Guías</a>
+      <a href="herramientas.html">Herramientas</a><a href="diccionario-financiero.html">Diccionario</a>
+      <a href="sobre.html">Sobre nosotros</a>
+    </nav>
+    <button class="tg" id="th" aria-label="Cambiar entre tema claro y oscuro">☾ Oscuro</button>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="w narrow">
+    <nav class="crumbs" aria-label="Migas de pan"><ol><li><a href="index.html">Inicio</a></li><li><a href="herramientas.html">Herramientas</a></li><li aria-current="page">Calculadora de cuota de hipoteca orientativa</li></ol></nav>
+    <p class="article-meta">CALCULADORA · 2 MIN</p>
+    <h1>Calculadora de cuota de hipoteca orientativa</h1>
+    <p class="lead">Antes de mirar pisos conviene saber qué cuota mensual podrías asumir sin que tu presupuesto se resienta. Esta calculadora te da un rango orientativo a partir de tus ingresos y tus otras deudas.</p>
+  </div>
+  <div class="w">
+    <div class="tool" id="hipoteca" data-title="Cuota de hipoteca orientativa"><div><h2 class="h2" style="font-size:1.5rem">Haz tu cálculo</h2><p class="sub" style="margin-bottom:16px">Cuota máxima según una tasa de esfuerzo del 30-35 % y ahorro previo aproximado (≈30 % del precio).</p><div class="f"><label>Ingresos netos del hogar al mes (€)<input id="h_i" type="number" min="0" step="1" value="3000"></label><label>Otras cuotas de deuda al mes (€)<input id="h_d" type="number" min="0" step="1" value="0"></label><label>Precio de la vivienda (€)<input id="h_p" type="number" min="0" step="1000" value="150000"></label></div></div><div class="res" aria-live="polite"><small>Cuota máxima orientativa</small><b id="h_o">—</b><small id="h_s"></small></div></div>
+  </div>
+  <article class="w narrow">
+    <h2>Qué estás calculando</h2>
+    <p>Calcula una cuota máxima orientativa y un ahorro previo aproximado. Necesita tres datos:</p>
+    <ul>
+      <li><strong>Ingresos netos del hogar al mes:</strong> lo que entra en casa después de impuestos.</li>
+      <li><strong>Otras cuotas de deuda al mes:</strong> préstamos, tarjetas u otras deudas que ya pagas.</li>
+      <li><strong>Precio de la vivienda:</strong> sirve para estimar el ahorro previo.</li>
+    </ul>
+
+    <h2>Cómo leer el resultado</h2>
+    <p>El resultado es un rango de cuota mensual: se obtiene aplicando entre el 30 % y el 35 % de tus ingresos netos y restando lo que ya pagas de otras deudas. Es una referencia habitual, no una norma: cada banco aplica sus propios criterios. Debajo verás el ahorro previo orientativo, calculado como un 30 % del precio, un supuesto de ejemplo que cubre entrada y gastos de compra.</p>
+
+    <h2>Un ejemplo</h2>
+    <div class="article-box"><p>Con 3.000 € netos al mes, sin otras deudas y una vivienda de 150.000 €, la cuota orientativa estaría entre 900 € y 1.050 € y el ahorro previo sería de unos 45.000 €.</p></div>
+
+    <h2>Qué no tiene en cuenta</h2>
+    <p>No calcula la cuota de una hipoteca concreta: no usa tipo de interés ni plazo. Para ver cuánto costaría un importe a un tipo y plazo dados puedes usar la calculadora de cuota de un préstamo, teniendo en cuenta que una hipoteca real incluye otros costes y puede tener tipo variable.</p>
+
+    <h2>Sigue aprendiendo</h2>
+    <ul>
+      <li><a href="hipoteca-que-puedo-permitirme.html">Qué hipoteca puedes permitirte: cuentas básicas</a></li>
+      <li><a href="calculadora-cuota-prestamo.html">Calculadora de cuota de un préstamo</a></li>
+      <li><a href="diccionario-financiero.html">Diccionario financiero</a></li>
+      <li><a href="herramientas.html">Ver todas las herramientas</a></li>
+    </ul>
+
+    <p class="article-meta">Última revisión: <time datetime="2026-12-13">13 de diciembre de 2026</time>. Los cálculos se hacen en tu dispositivo: lo que escribes no se envía a ningún servidor.</p>
+    <p class="article-box">Resultado orientativo con fines educativos. No es asesoramiento financiero personalizado ni una recomendación para contratar productos.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="w">
+    <b class="brand">CapitalClaro</b>
+    <div class="links">
+      <a href="sobre.html">Sobre nosotros</a><a href="como-trabajamos.html">Cómo trabajamos</a><a href="diccionario-financiero.html">Diccionario</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="aviso-legal.html">Aviso legal</a>
+      <a href="descargo.html">Aviso financiero</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+    <p>Información clara para decisiones mejor informadas. Contenido educativo: no constituye asesoramiento financiero personalizado.</p>
+    <p>© 2026 CapitalClaro</p>
+  </div>
+</footer>
+<script src="app.js"></script><script src="motion.js" defer></script>
+<script src="extras.js" defer></script>
+</body>
+</html>
