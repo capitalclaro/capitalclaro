@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://capitalclaro.github.io/capitalclaro/sitemap.xml
+Sitemap: https://elcapitalclaro.com/sitemap.xml
