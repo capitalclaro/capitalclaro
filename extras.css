@@ -210,3 +210,23 @@ body:has(#ck) .ccx-panel{bottom:104px;height:min(580px,calc(100vh - 124px))}
 .dd-fb{min-height:1.4em;margin:6px 0 10px;font-weight:600}
 .dd-ok{border-color:#2f7d4f!important;background:rgba(47,125,79,.14)!important}
 .dd-no{border-color:#b3412f!important;background:rgba(179,65,47,.14)!important}
+
+/* ===== Retos (retos.html) ===== */
+.reto{border:1px solid var(--line);border-top:5px solid var(--acc);border-radius:18px;background:var(--card);padding:22px 24px;margin:30px 0;scroll-margin-top:84px}
+.reto:nth-of-type(even){border-top-color:var(--gold)}
+.reto h2{margin-top:6px}
+.reto h3{font-size:1.15rem;margin:18px 0 6px}
+.reto ol{margin:0 0 14px 1.2em;padding:0}
+.reto li{margin-bottom:6px}
+.rt-panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0 10px}
+.rt{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:12px 0}
+.rt label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:7px 9px;font-size:.88rem;cursor:pointer}
+.rt input{accent-color:var(--acc);width:18px;height:18px;flex:none}
+.rt label:has(input:checked){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--card))}
+.rt.rt-pasos{grid-template-columns:1fr}
+.rt-bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.rt-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.rt-est{font-size:.9rem;color:var(--mut);margin:8px 0 10px}
+.rt-help{font-size:.92rem;color:var(--mut);margin:8px 0 0}
+.rt-help a{color:var(--acc2);font-weight:600}
+@media(prefers-reduced-motion:reduce){.rt-bar i{transition:none}}

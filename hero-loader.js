@@ -28,7 +28,7 @@
      contenido, el navegador lo rechaza y se pasa al siguiente. */
   var SRI = 'sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';
   var URLS = [
-    { src: 'vendor/three-r128.min.js' },
+    { src: 'three-r128.min.js' },
     { src: 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js', sri: SRI },
     { src: 'https://unpkg.com/three@0.128.0/build/three.min.js', sri: SRI }
   ];

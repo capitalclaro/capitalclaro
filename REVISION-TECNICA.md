@@ -68,7 +68,7 @@ Las cuatro guías nuevas sugeridas están descritas en `PROPUESTAS-GUIAS-PENDIEN
 
 ## Revisión del 13 de diciembre de 2026
 
-- Three.js r128 ahora se sirve desde el propio sitio (`vendor/three-r128.min.js`, licencia MIT en `vendor/three-LICENSE.txt`). Los CDN (jsDelivr y unpkg) quedan como respaldo con integridad SRI (SHA-384). Se retira cdnjs, cuyo archivo no se pudo verificar contra el hash, y su `preconnect` en `index.html`.
+- Three.js r128 ahora se sirve desde el propio sitio (`three-r128.min.js`, licencia MIT en `three-LICENSE.txt`). Los CDN (jsDelivr y unpkg) quedan como respaldo con integridad SRI (SHA-384). Se retira cdnjs, cuyo archivo no se pudo verificar contra el hash, y su `preconnect` en `index.html`.
 - Títulos de `fondos-indexados-etf.html` y `hipoteca-que-puedo-permitirme.html` acortados a menos de 65 caracteres.
 - `CREDITOS.md`: rutas corregidas (las imágenes están en la raíz, no en `assets/images/`).
 - Pendiente (requiere datos o acciones del titular): completar el aviso legal (nombre completo, NIF, domicilio, correo del proyecto) y activar "Enforce HTTPS" en GitHub Pages.
