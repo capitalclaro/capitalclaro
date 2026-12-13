@@ -1,10 +1,10 @@
-# Propuestas de nuevas guías pendientes de aprobación
+# Guías propuestas
 
-El proyecto conserva sus 12 guías originales. Según la instrucción inicial, estas cuatro ideas se proponen pero no se publican todavía:
+Las cuatro ideas que estaban pendientes (cuentas remuneradas y depósitos, TIN y TAE, diversificación y flujo de caja) se publicaron el 13 de diciembre de 2026, junto con otras cuatro: gastos hormiga, alquilar o comprar vivienda, tarjetas de débito, crédito y revolving, y cálculo del precio de un producto o servicio.
 
-1. **Cuentas remuneradas y depósitos: dónde guardar tus ahorros.** Liquidez, remuneración, plazos, comisiones y garantía de depósitos.
-2. **TIN y TAE: cómo saber cuánto cuesta realmente un préstamo.** Diferencias, ejemplos comparativos, comisiones y lectura de ofertas.
-3. **Diversificación: cómo repartir el riesgo al invertir.** Activos, sectores, geografías, límites y riesgos que permanecen.
-4. **Flujo de caja: cómo controlar el dinero de un pequeño negocio.** Cobros, pagos, previsiones de tesorería y necesidades de liquidez.
+Ideas para próximas guías:
 
-Cuando se aprueben los temas, se podrán redactar, enlazar desde el catálogo y las categorías y añadir al sitemap.
+1. **Cómo leer una nómina y un extracto bancario.**
+2. **Seguros básicos: qué cubren y qué conviene revisar.**
+3. **Planes de pensiones y ahorro para la jubilación: conceptos básicos.**
+4. **Finanzas en pareja: cómo organizar el dinero compartido.**

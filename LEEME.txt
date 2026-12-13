@@ -125,3 +125,14 @@ ACTUALIZACIÓN DEL 13 DE DICIEMBRE DE 2026 · HERRAMIENTAS EN PÁGINAS PROPIAS
   añade su frase en el objeto S de buildSummary.
 - Los bloques .tool llevan data-title (nombre que sale en el PDF).
 - Tras añadir o cambiar una calculadora: python3 .tools/generar-indice.py y actualizar sitemap.xml.
+
+
+----------------------------------------------------------------------
+NUEVAS GUÍAS (13 de diciembre de 2026)
+----------------------------------------------------------------------
+Se publican 8 guías nuevas (20 en total): cuentas-remuneradas-depositos, gastos-hormiga,
+diversificacion, alquilar-o-comprar-vivienda, tin-tae-prestamo, tarjetas-credito-debito-revolving,
+flujo-de-caja y calcular-precio-negocio. Están enlazadas en guias.html y en las páginas de
+categoría, incluidas en sitemap.xml y en search-index.json (regenerado con .tools/generar-indice.py).
+Los ejemplos numéricos son ilustrativos (cifras inventadas) y los enlaces externos apuntan solo
+a las páginas de inicio de organismos oficiales. Conviene revisar las cifras y normas cuando cambien.
