@@ -65,3 +65,10 @@ Las cuatro guías nuevas sugeridas están descritas en `PROPUESTAS-GUIAS-PENDIEN
 - Solución: `hero-loader.js` (carga diferida con tres servidores y tiempos máximos), `hero-lite.js` (textos de la portada sin 3D), portada estática con frases rotatorias en móvil, DPR máximo 1,25 y sin antialias en móvil, y varios ajustes de CSS en `extras.css`.
 - Probado con Chromium (320, 360 y 390 px, y escritorio) SIN Three.js, que es el caso que fallaba: portada correcta, textos visibles, sin desbordes en las 28 páginas y sin errores de JavaScript. El respaldo de escritorio mueve capítulos, frases y tarjeta con el scroll.
 - NO probado: el 3D real en un teléfono. En el entorno de pruebas no hay acceso a Three.js, así que el camino con 3D activo solo se ha revisado por código (sintaxis y lógica). Conviene mirarlo en un móvil real, idealmente también dentro del navegador interno de TikTok e Instagram.
+
+## Revisión del 13 de diciembre de 2026
+
+- Three.js r128 ahora se sirve desde el propio sitio (`vendor/three-r128.min.js`, licencia MIT en `vendor/three-LICENSE.txt`). Los CDN (jsDelivr y unpkg) quedan como respaldo con integridad SRI (SHA-384). Se retira cdnjs, cuyo archivo no se pudo verificar contra el hash, y su `preconnect` en `index.html`.
+- Títulos de `fondos-indexados-etf.html` y `hipoteca-que-puedo-permitirme.html` acortados a menos de 65 caracteres.
+- `CREDITOS.md`: rutas corregidas (las imágenes están en la raíz, no en `assets/images/`).
+- Pendiente (requiere datos o acciones del titular): completar el aviso legal (nombre completo, NIF, domicilio, correo del proyecto) y activar "Enforce HTTPS" en GitHub Pages.
