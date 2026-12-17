@@ -76,6 +76,7 @@
     quiz.appendChild(button('btn p', 'Empezar el test', start));
   }
   function start() {
+    if (window.ccTrack) window.ccTrack('quiz_start', {}, { once: true });
     qs = shuffle(items).slice(0, 5);
     qi = 0;
     score = 0;
@@ -113,6 +114,7 @@
     quiz.appendChild(fb);
   }
   function end() {
+    if (window.ccTrack) window.ccTrack('quiz_complete', { score: score, total: qs.length });
     quiz.textContent = '';
     quiz.appendChild(el('p', 'dd-k', 'RESULTADO'));
     quiz.appendChild(el('p', 'dd-t', 'Has acertado ' + score + ' de ' + qs.length));

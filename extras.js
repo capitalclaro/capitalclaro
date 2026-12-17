@@ -527,7 +527,7 @@
   function initPageShare() {
     if (doc.querySelector('.tool') || doc.getElementById('story')) return;
     var p = location.pathname.split('/').pop();
-    var ok = /^(diccionario-financiero|que-es-invertir|interes-compuesto|inflacion|fondo-emergencia|fondos-indexados-etf|crear-presupuesto|regla-50-30-20|salir-de-deudas|hipoteca-que-puedo-permitirme|punto-equilibrio|validar-idea-negocio|marketing-contenidos)\.html$/.test(p);
+    var ok = /^(diccionario-financiero|cuentas-remuneradas-depositos|gastos-hormiga|diversificacion|alquilar-o-comprar-vivienda|tin-tae-prestamo|tarjetas-credito-debito-revolving|flujo-de-caja|calcular-precio-negocio|que-es-invertir|interes-compuesto|inflacion|fondo-emergencia|fondos-indexados-etf|crear-presupuesto|regla-50-30-20|salir-de-deudas|hipoteca-que-puedo-permitirme|punto-equilibrio|validar-idea-negocio|marketing-contenidos)\.html$/.test(p);
     var host = doc.querySelector('main') || doc.querySelector('article');
     if (!ok || !host) return;
     var t = (doc.querySelector('h1') || {}).textContent || doc.title;
@@ -537,8 +537,8 @@
     var box = h('div', { class: 'ccx-act ccx-pagebar' }, [a]);
     host.appendChild(box);
   }
-  function track(name, params) {
-    try { window.dataLayer = window.dataLayer || []; var o = { event: name }; for (var k in params) o[k] = params[k]; window.dataLayer.push(o); } catch (e) {}
+  function track(name, params, opts) {
+    try { if (window.ccTrack) window.ccTrack(name, params, opts); } catch (err) {}
   }
   function initTracking() {
     var used = {};
@@ -553,6 +553,8 @@
         if (/herramientas\.html/.test(href)) track('click_tools', { page: page });
         else if (/^https?:\/\/(www\.)?(tiktok|instagram)\.com/.test(href)) track('click_social', { url: href });
         else if (/\.html/.test(href) && !/^https?:/.test(href)) track('click_guide', { page: page, target: href.split('#')[0] });
+        else if (/^mailto:/i.test(href)) track('contact_click', { page: page, method: 'email' }, { once: 'contact_click:' + page });
+        else if (/^https?:\/\//i.test(href) && a.hostname && a.hostname.indexOf('elcapitalclaro.com') === -1 && !/wa\.me$/.test(a.hostname)) track('outbound_click', { page: page, host: a.hostname });
       }
     }, true);
     [].forEach.call(doc.querySelectorAll('.tool'), function (t) {
@@ -574,6 +576,33 @@
     try { if (matchMedia('(min-width: 701px)').matches) box.open = true; } catch (e) {}
     hs[0].parentNode.insertBefore(box, hs[0]);
   }
-  function init() { addSearchButton(); buildAssistant(); initCalcs(); initPageShare(); initTracking(); initTOC(); }
+  function initExtraTracking() {
+    var page = location.pathname.split('/').pop() || 'index.html';
+    doc.addEventListener('change', function (ev) {
+      var t = ev.target;
+      if (!t || t.type !== 'checkbox' || !t.closest) return;
+      var box = t.closest('.rt');
+      if (!box) return;
+      var id = box.getAttribute('data-id') || 'reto';
+      var all = box.querySelectorAll('input[type=checkbox]').length;
+      var on = box.querySelectorAll('input:checked').length;
+      if (t.checked && on === 1) track('reto_start', { reto: id }, { once: 'reto_start:' + id });
+      if (all && on === all) track('reto_complete', { reto: id }, { once: 'reto_complete:' + id });
+    });
+    if (doc.querySelector('.ccx-pagebar')) {
+      var done = false;
+      var onScroll = function () {
+        if (done) return;
+        var h = doc.documentElement.scrollHeight - window.innerHeight;
+        if (h > 0 && window.pageYOffset / h >= 0.75) {
+          done = true;
+          track('guide_read', { page: page }, { once: 'guide_read:' + page });
+          window.removeEventListener('scroll', onScroll);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+  }
+  function init() { addSearchButton(); buildAssistant(); initCalcs(); initPageShare(); initTracking(); initExtraTracking(); initTOC(); }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })();

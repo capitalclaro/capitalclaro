@@ -136,3 +136,15 @@ flujo-de-caja y calcular-precio-negocio. Están enlazadas en guias.html y en las
 categoría, incluidas en sitemap.xml y en search-index.json (regenerado con .tools/generar-indice.py).
 Los ejemplos numéricos son ilustrativos (cifras inventadas) y los enlaces externos apuntan solo
 a las páginas de inicio de organismos oficiales. Conviene revisar las cifras y normas cuando cambien.
+
+
+----------------------------------------------------------------------
+CONSENTIMIENTO Y SEGUIMIENTO DE GOOGLE (auditoría de diciembre de 2026)
+----------------------------------------------------------------------
+- consent.js (en el <head> de todas las páginas, antes de AdSense): Google Consent Mode v2 en
+  "denegado" por defecto, aviso con Aceptar / Rechazar / Configurar y enlace "Configurar cookies"
+  en el pie. Solo con consentimiento se carga Google Tag Manager (y GA4 / Google Ads si se
+  rellenan los IDs en la configuración de ese archivo).
+- Todos los eventos pasan por window.ccTrack(); no registra nada sin consentimiento ni duplica.
+- Lista de eventos, datos pendientes y pasos en GTM: GOOGLE-ADS-PREPARACION.md.
+- app.js ya no contiene el aviso ni la carga de GTM (estaban duplicados con consent.js).
